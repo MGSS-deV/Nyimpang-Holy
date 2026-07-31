@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyimpang Holy - Self Ordering System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8f6f0; }
+    </style>
+</head>
+<body class="text-gray-800 pb-16">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-[#2d1b10] text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">☕</span>
+                <div>
+                    <h1 class="font-bold text-lg tracking-wide">Nyimpang Holy</h1>
+                    <p class="text-xs text-amber-300/80">Self Ordering System</p>
+                </div>
+            </div>
+            <button onclick="toggleCartModal(true)" class="bg-amber-800 hover:bg-amber-900 text-white px-4 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2 shadow transition cursor-pointer">
+                🛒 Keranjang <span id="cart-badge" class="bg-white text-amber-950 px-2 py-0.5 rounded-full text-xs font-bold">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA MENU -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <h2 class="text-xl font-bold text-amber-950 mb-6">Daftar Menu Favorit</h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Menu 1 -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-amber-900/10 flex flex-col justify-between">
+                <div>
+                    <div class="bg-amber-100 h-40 rounded-2xl mb-3 flex items-center justify-center text-4xl">☕</div>
+                    <h3 class="font-bold text-gray-900">Kopi Susu Gula Aren</h3>
+                    <p class="text-xs text-gray-500 mt-1">Espresso dengan susu segar & gula aren murni.</p>
+                </div>
+                <div class="mt-4 flex justify-between items-center">
+                    <span class="font-black text-amber-950">Rp 18.000</span>
+                    <button onclick="addToCart('Kopi Susu Gula Aren', 18000)" class="bg-amber-900 hover:bg-amber-950 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">+ Tambah</button>
+                </div>
+            </div>
+
+            <!-- Menu 2 -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-amber-900/10 flex flex-col justify-between">
+                <div>
+                    <div class="bg-amber-100 h-40 rounded-2xl mb-3 flex items-center justify-center text-4xl">🧊</div>
+                    <h3 class="font-bold text-gray-900">Americano Hot/Ice</h3>
+                    <p class="text-xs text-gray-500 mt-1">Double shot espresso dengan pilihan dingin atau panas.</p>
+                </div>
+                <div class="mt-4 flex justify-between items-center">
+                    <span class="font-black text-amber-950">Rp 15.000</span>
+                    <button onclick="addToCart('Americano Hot/Ice', 15000)" class="bg-amber-900 hover:bg-amber-950 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">+ Tambah</button>
+                </div>
+            </div>
+
+            <!-- Menu 3 -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-amber-900/10 flex flex-col justify-between">
+                <div>
+                    <div class="bg-amber-100 h-40 rounded-2xl mb-3 flex items-center justify-center text-4xl">🥛</div>
+                    <h3 class="font-bold text-gray-900">Matcha Latte</h3>
+                    <p class="text-xs text-gray-500 mt-1">Green tea premium berpadu lembut dengan susu segar.</p>
+                </div>
+                <div class="mt-4 flex justify-between items-center">
+                    <span class="font-black text-amber-950">Rp 22.000</span>
+                    <button onclick="addToCart('Matcha Latte', 22000)" class="bg-amber-900 hover:bg-amber-950 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">+ Tambah</button>
+                </div>
+            </div>
+
+            <!-- Menu 4 -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-amber-900/10 flex flex-col justify-between">
+                <div>
+                    <div class="bg-amber-100 h-40 rounded-2xl mb-3 flex items-center justify-center text-4xl">🍫</div>
+                    <h3 class="font-bold text-gray-900">Dark Chocolate</h3>
+                    <p class="text-xs text-gray-500 mt-1">Cokelat pekat pilihan dengan sensasi rasa yang rich.</p>
+                </div>
+                <div class="mt-4 flex justify-between items-center">
+                    <span class="font-black text-amber-950">Rp 20.000</span>
+                    <button onclick="addToCart('Dark Chocolate', 20000)" class="bg-amber-900 hover:bg-amber-950 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">+ Tambah</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL KERANJANG -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex justify-end">
+        <div class="bg-white w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
+            <div>
+                <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+                    <h2 class="font-bold text-lg text-amber-950">Keranjang Pesanan</h2>
+                    <button onclick="toggleCartModal(false)" class="text-gray-400 hover:text-gray-600 font-bold text-xl cursor-pointer">&times;</button>
+                </div>
+                <div id="cart-items-container" class="py-4 space-y-3"></div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-4">
+                <form id="checkout-form" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">Nama Pemesan</label>
+                        <input type="text" id="customer-name" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-900" placeholder="Masukkan nama...">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">Tipe Pesanan</label>
+                            <select id="order-type" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-900">
+                                <option value="Dine In">Dine In</option>
+                                <option value="Take Away">Take Away</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">Nomor Meja</label>
+                            <input type="text" id="table-number" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-900" placeholder="Cth: 12">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">Metode Pembayaran</label>
+                        <select id="payment-method" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-900">
+                            <option value="QRIS">QRIS All Payment</option>
+                            <option value="DANA">DANA (Auto Nominal)</option>
+                            <option value="Kasir / Cash">Bayar di Kasir (Cash)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-2 font-bold text-sm">
+                        <span>Total Pembayaran:</span>
+                        <span id="cart-total-price" class="text-amber-950 text-base">Rp 0</span>
+                    </div>
+
+                    <button type="submit" class="w-full bg-amber-900 hover:bg-amber-950 text-white font-bold py-3 rounded-2xl text-xs transition cursor-pointer shadow">
+                        Pesan Sekarang 🚀
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PEMBAYARAN MANUAL (Terkunci sampai konfirmasi) -->
+    <div id="payment-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl space-y-4">
+            <h3 id="pay-title" class="font-bold text-lg text-amber-950">Selesaikan Pembayaran</h3>
+            <p class="text-xs text-gray-500">Total yang harus dibayar:</p>
+            <div id="pay-total" class="text-xl font-extrabold text-amber-900">Rp 0</div>
+
+            <div id="pay-content" class="bg-gray-50 p-4 rounded-2xl border border-gray-100 flex flex-col items-center justify-center space-y-3">
+                <!-- Konten dinamis dari JS -->
+            </div>
+
+            <p class="text-[11px] text-amber-800 font-medium">⚠️ Selesaikan pembayaran Anda, lalu klik tombol di bawah agar pesanan masuk ke Bartender.</p>
+
+            <button onclick="confirmPayment()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-2xl text-xs transition cursor-pointer shadow">
+                Saya Sudah Bayar / Kirim Pesanan ✅
+            </button>
+        </div>
+    </div>
+
+    <!-- Script JavaScript Klien -->
+    <script>
+        let cart = [];
+        let pendingOrderData = null;
+        const DANA_NUMBER = "081234567890"; // Ganti nomor DANA kamu di sini
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ id: 'ITM-' + Date.now(), name, price, qty: 1 });
+            }
+            updateCartUI();
+            alert(name + ' berhasil ditambahkan ke keranjang!');
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const totalPriceEl = document.getElementById('cart-total-price');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            if (badge) badge.innerText = totalQty;
+            if (totalPriceEl) totalPriceEl.innerText = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+
+            if (!container) return;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-gray-400 text-xs py-8">Keranjang kamu masih kosong.</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, index) => `
+                <div class="flex justify-between items-center bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                    <div>
+                        <h4 class="font-bold text-xs text-gray-900">${item.name}</h4>
+                        <p class="text-[11px] text-gray-500">Rp ${item.price.toLocaleString('id-ID')} x${item.qty}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-xs text-amber-950">Rp ${(item.price * item.qty).toLocaleString('id-ID')}</span>
+                        <button onclick="removeFromCart(${index})" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-2 py-1 cursor-pointer">&times;</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCartModal(open) {
+            const modal = document.getElementById('cart-modal');
+            if (!modal) return;
+            if (open) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkoutForm = document.getElementById('checkout-form');
+            if (checkoutForm) {
+                checkoutForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const customerName = document.getElementById('customer-name').value;
+                    const orderType = document.getElementById('order-type').value;
+                    const tableNo = document.getElementById('table-number').value;
+                    const paymentMethod = document.getElementById('payment-method').value;
+
+                    if (cart.length === 0) {
+                        alert('Keranjang kamu masih kosong!');
+                        return;
+                    }
+
+                    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+                    pendingOrderData = {
+                        customerName,
+                        orderType,
+                        tableNo,
+                        paymentMethod,
+                        items: cart,
+                        totalAmount: totalPrice
+                    };
+
+                    if (paymentMethod === 'Kasir / Cash') {
+                        submitOrderToServer(pendingOrderData);
+                    } else {
+                        showPaymentModal(paymentMethod, totalPrice);
+                    }
+                });
+            }
+        });
+
+        function showPaymentModal(method, total) {
+            const paymentModal = document.getElementById('payment-modal');
+            const payTitle = document.getElementById('pay-title');
+            const payContent = document.getElementById('pay-content');
+
+            paymentModal.classList.remove('hidden');
+            toggleCartModal(false);
+
+            document.getElementById('pay-total').innerText = `Rp ${total.toLocaleString('id-ID')}`;
+            payTitle.innerText = `Pembayaran via ${method}`;
+
+            if (method === 'QRIS') {
+                payContent.innerHTML = `
+                    <p class="text-xs font-bold text-gray-700">Scan QRIS menggunakan M-Banking / E-Wallet:</p>
+                    <div class="bg-white p-3 rounded-xl border border-gray-200 shadow-inner">
+                        <img id="qris-img" src="img/qris-sample.png" alt="QRIS" class="w-44 h-44 object-contain mx-auto" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=KencanaCafeQRIS';">
+                    </div>
+                    <a id="download-qris-btn" href="#" onclick="downloadQRIS(event)" class="inline-block bg-amber-900 hover:bg-amber-950 text-white font-bold px-4 py-2 rounded-xl text-xs transition">
+                        📥 Simpan QR Code ke HP
+                    </a>
+                `;
+            } else if (method === 'DANA') {
+                const danaDeepLink = `https://link.dana.id/sendmoney?phone=${DANA_NUMBER}&amount=${total}`;
+                payContent.innerHTML = `
+                    <p class="text-xs font-bold text-gray-700">Transfer ke Nomor DANA:</p>
+                    <div class="text-base font-extrabold text-amber-900 bg-white px-4 py-2 rounded-xl border border-gray-200 select-all">${DANA_NUMBER}</div>
+                    <p class="text-[11px] text-gray-500">Atau klik tombol di bawah untuk langsung buka aplikasi DANA dengan nominal otomatis:</p>
+                    <a href="${danaDeepLink}" target="_blank" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition inline-block shadow">
+                        📱 Bayar Otomatis via Aplikasi DANA
+                    </a>
+                `;
+            }
+        }
+
+        function downloadQRIS(e) {
+            e.preventDefault();
+            const imgElement = document.getElementById('qris-img');
+            const link = document.createElement('a');
+            link.href = imgElement.src;
+            link.download = 'QRIS-Kencana-Cafe.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        async function confirmPayment() {
+            if (!pendingOrderData) return;
+            await submitOrderToServer(pendingOrderData);
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        async function submitOrderToServer(payload) {
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                if (data.success) {
+                    alert('Pesanan berhasil dikirim ke Bartender! 🚀');
+                    cart = [];
+                    updateCartUI();
+                    toggleCartModal(false);
+                } else {
+                    alert('Gagal membuat pesanan: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error Checkout:', error);
+                alert('Terjadi kesalahan koneksi ke server.');
+            }
+        }
+    </script>
+</body>
+</html>
